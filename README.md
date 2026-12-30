@@ -12,7 +12,7 @@ This repository contains a secure, highly-observable AI Agent utilizing the Lang
 
 ## Pre-Requisites
 1. Java 21 LTS installed.
-2. Maven 3.8+ installed.
+2. Gradle 8.7+ installed (or use the included Gradle wrapper), or Docker.
 3. Azure CLI (`az login` with access to the KeyVault).
 
 ## Local Environment Configuration
@@ -21,12 +21,28 @@ Because the app relies on Azure Managed Identity, log in to your Azure CLI befor
 az login
 
 # Build the project
-mvn clean install
+./gradlew build
 
 # Run the project
-mvn spring-boot:run
+./gradlew bootRun
+```
 
-Testing the agent
+To build and run in the official Gradle/JDK 21 container (no wrapper distribution download):
+```bash
+docker build -t ai-agent-service .
+docker run --rm -p 8080:8080 ai-agent-service
+```
+
+For a TLS-inspecting proxy, provide its trusted root CA as a BuildKit secret:
+```bash
+docker build --secret id=proxy_ca,src=/path/to/proxy-root-ca.pem -t ai-agent-service .
+```
+
+Docker uses the daemon's configured DNS. If builds inside Docker cannot resolve
+Gradle or Maven repositories, configure DNS on the Docker daemon or host rather
+than hard-coding a public DNS server in the project.
+
+### Testing the agent
 # 1. Ask a normal question
 curl -X POST http://localhost:8080/api/chat/session-123 \
   -H "Content-Type: application/json" \

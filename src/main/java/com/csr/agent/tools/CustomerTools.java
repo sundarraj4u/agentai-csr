@@ -8,7 +8,7 @@ import java.util.Map;
 
 @Component
 public class CustomerTools {
-    private static final Logger logger = LoggerFactory.getLogger(CustomerTools.java);
+    private static final Logger logger = LoggerFactory.getLogger(CustomerTools.class);
 
     // Simulated Database
     private final Map<String, String> db = Map.of(
