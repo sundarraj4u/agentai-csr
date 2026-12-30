@@ -43,6 +43,16 @@ Gradle or Maven repositories, configure DNS on the Docker daemon or host rather
 than hard-coding a public DNS server in the project.
 
 ### Testing the agent
+Run the test suite and enforce 100% JaCoCo coverage locally with:
+```bash
+./gradlew clean check
+```
+
+The `Build and Test` check runs for pull requests and must pass before a release
+can be published. To block pull-request merges when tests or coverage fail,
+configure the repository's branch protection rule or ruleset to require the
+`Build and Test` status check.
+
 # 1. Ask a normal question
 curl -X POST http://localhost:8080/api/chat/session-123 \
   -H "Content-Type: application/json" \
