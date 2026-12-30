@@ -1,6 +1,6 @@
-package com.example.agent.controller;
+package com.csr.agent.controller;
 
-import com.example.agent.service.ChatOrchestrator;
+import com.csr.agent.service.ChatOrchestrator;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

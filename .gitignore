@@ -20,8 +20,11 @@
 hs_err_pid*
 replay_pid*
 
+.gradle/
+build/
 target/
 !.mvn/wrapper/maven-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 

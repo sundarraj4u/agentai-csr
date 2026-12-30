@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ChatOrchestrator {
-    private static final Logger logger = LoggerFactory.getLogger(ChatOrchestrator.java);
+    private static final Logger logger = LoggerFactory.getLogger(ChatOrchestrator.class);
     private final SupportAgent supportAgent;
 
     public ChatOrchestrator(SupportAgent supportAgent) {

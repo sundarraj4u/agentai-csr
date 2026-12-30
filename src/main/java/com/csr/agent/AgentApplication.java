@@ -1,4 +1,4 @@
-package com.example.agent;
+package com.csr.agent;
 
 import com.microsoft.applicationinsights.attach.ApplicationInsights;
 import org.springframework.boot.SpringApplication;
@@ -11,6 +11,6 @@ public class AgentApplication {
     public static void main(String[] args) {
         // Attach App Insights runtime automatically
         ApplicationInsights.attach();
-        SpringApplication.run(AgentApplication.java, args);
+        SpringApplication.run(AgentApplication.class, args);
     }
 }

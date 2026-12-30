@@ -32,7 +32,7 @@ public class AiConfig {
 
     @Bean
     public SupportAgent supportAgent(ChatLanguageModel chatLanguageModel, 
-                                     com.example.agent.tools.CustomerTools tools) {
+                                     com.csr.agent.tools.CustomerTools tools) {
         return AiServices.builder(SupportAgent.class)
                 .chatLanguageModel(chatLanguageModel)
                 // Context Memory: Remembers last 10 messages per session
