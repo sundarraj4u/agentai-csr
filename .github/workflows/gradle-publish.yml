@@ -37,13 +37,32 @@ jobs:
     - name: Build and verify tests and coverage
       run: ./gradlew clean check bootJar
 
-    - name: Upload JaCoCo report
+    - name: Print uncovered JaCoCo lines
       if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: jacoco-report
-        path: build/reports/jacoco/test/
-        if-no-files-found: ignore
+      run: |
+        python3 - <<'PY'
+        import pathlib
+        import xml.etree.ElementTree as ET
+
+        report = pathlib.Path("build/reports/jacoco/test/jacocoTestReport.xml")
+        if not report.exists():
+            print("JaCoCo XML report was not generated.")
+            raise SystemExit(0)
+
+        root = ET.parse(report).getroot()
+        found = False
+        for source in root.iter("sourcefile"):
+            uncovered = [
+                line.attrib["nr"]
+                for line in source.findall("line")
+                if int(line.attrib["mi"]) > 0 or int(line.attrib["mb"]) > 0
+            ]
+            if uncovered:
+                found = True
+                print(f"{source.attrib['name']}: uncovered lines {', '.join(uncovered)}")
+        if not found:
+            print("No uncovered source lines.")
+        PY
 
   publish:
     if: github.event_name == 'release'
