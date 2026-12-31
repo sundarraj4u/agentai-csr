@@ -73,7 +73,7 @@ class AiTelemetryListenerTest {
             listener.onError(error, null, null);
 
             verify(telemetry.constructed().get(0))
-                    .trackException(org.mockito.ArgumentMatchers.argThat(
+                    .trackException(org.mockito.ArgumentMatchers.<Exception>argThat(
                             wrapped -> wrapped.getCause() == error));
         }
     }
