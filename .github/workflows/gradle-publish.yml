@@ -37,6 +37,14 @@ jobs:
     - name: Build and verify tests and coverage
       run: ./gradlew clean check bootJar
 
+    - name: Upload JaCoCo report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: jacoco-report
+        path: build/reports/jacoco/test/
+        if-no-files-found: ignore
+
   publish:
     if: github.event_name == 'release'
     needs: build-and-test
